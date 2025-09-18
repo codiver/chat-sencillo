@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Sencillo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de login -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-card">
+                <h1>💬 Chat Sencillo</h1>
+                <p>Únete a la conversación</p>
+                <form id="loginForm">
+                    <input type="text" id="usernameInput" placeholder="Ingresa tu nombre" required maxlength="20">
+                    <button type="submit">Entrar al Chat</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pantalla del chat -->
+        <div id="chatScreen" class="chat-screen hidden">
+            <header class="chat-header">
+                <h2>💬 Chat Sencillo</h2>
+                <div class="user-info">
+                    <span id="currentUser"></span>
+                    <button id="leaveBtn" class="leave-btn">Salir</button>
+                </div>
+            </header>
+
+            <div class="chat-container">
+                <!-- Lista de usuarios -->
+                <aside class="users-sidebar">
+                    <h3>Usuarios Conectados</h3>
+                    <ul id="usersList"></ul>
+                </aside>
+
+                <!-- Área de mensajes -->
+                <main class="chat-main">
+                    <div id="messages" class="messages-container"></div>
+                    
+                    <form id="messageForm" class="message-form">
+                        <input type="text" id="messageInput" placeholder="Escribe tu mensaje..." required maxlength="500">
+                        <button type="submit">Enviar</button>
+                    </form>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
